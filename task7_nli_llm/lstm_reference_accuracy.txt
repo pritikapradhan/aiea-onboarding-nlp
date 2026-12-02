@@ -1,0 +1,8 @@
+Bowman/LSTM reference accuracy on the SNLI dev set
+Predictions file: ../nli/data/analysis/preds/6_snli_1.0_dev.csv
+Rows: 10000   gold label counts: {'neutral': 3235, 'entailment': 3329, 'contradiction': 3278, 'UNK': 158}
+Accuracy, all rows:        7753/10000 = 0.7753
+Accuracy, labeled only:    7753/9842 = 0.7877
+  entailment    2728/3329 = 0.8195
+  neutral       2372/3235 = 0.7332
+  contradiction 2653/3278 = 0.8093

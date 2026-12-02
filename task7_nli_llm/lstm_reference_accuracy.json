@@ -1,0 +1,43 @@
+{
+  "n_rows": 10000,
+  "gold_label_counts": {
+    "neutral": 3235,
+    "entailment": 3329,
+    "contradiction": 3278,
+    "UNK": 158
+  },
+  "all_rows": {
+    "correct": 7753,
+    "n": 10000,
+    "accuracy": 0.7753
+  },
+  "labeled_only": {
+    "correct": 7753,
+    "n": 9842,
+    "accuracy": 0.7877463930095508
+  },
+  "per_class_labeled_only": {
+    "entailment": {
+      "n": 3329,
+      "correct": 2728,
+      "accuracy": 0.8194653048963653
+    },
+    "neutral": {
+      "n": 3235,
+      "correct": 2372,
+      "accuracy": 0.7332302936630603
+    },
+    "contradiction": {
+      "n": 3278,
+      "correct": 2653,
+      "accuracy": 0.8093349603416717
+    }
+  },
+  "predicted_label_counts_labeled_only": {
+    "neutral": 3225,
+    "entailment": 3325,
+    "contradiction": 3292
+  },
+  "source_file": "../nli/data/analysis/preds/6_snli_1.0_dev.csv",
+  "model": "Bowman/LSTM (nli/models/bowman_snli/6.pth)"
+}

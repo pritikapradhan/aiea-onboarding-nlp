@@ -1,0 +1,146 @@
+{
+  "n_examples": 500,
+  "strategies": {
+    "zero_shot_generate": {
+      "correct": 365,
+      "accuracy": 0.73,
+      "ci95": [
+        0.6894405695613621,
+        0.7670521059144222
+      ],
+      "invalid_outputs": 0,
+      "predicted_label_counts": {
+        "entailment": 223,
+        "contradiction": 216,
+        "neutral": 61
+      },
+      "per_class": {
+        "entailment": {
+          "n": 178,
+          "correct": 168,
+          "accuracy": 0.9438202247191011
+        },
+        "neutral": {
+          "n": 167,
+          "correct": 53,
+          "accuracy": 0.31736526946107785
+        },
+        "contradiction": {
+          "n": 155,
+          "correct": 144,
+          "accuracy": 0.9290322580645162
+        }
+      }
+    },
+    "few_shot_generate": {
+      "correct": 370,
+      "accuracy": 0.74,
+      "ci95": [
+        0.6998252722118725,
+        0.7765149108932938
+      ],
+      "invalid_outputs": 3,
+      "predicted_label_counts": {
+        "entailment": 181,
+        "contradiction": 201,
+        "neutral": 115,
+        "invalid": 3
+      },
+      "per_class": {
+        "entailment": {
+          "n": 178,
+          "correct": 154,
+          "accuracy": 0.8651685393258427
+        },
+        "neutral": {
+          "n": 167,
+          "correct": 81,
+          "accuracy": 0.48502994011976047
+        },
+        "contradiction": {
+          "n": 155,
+          "correct": 135,
+          "accuracy": 0.8709677419354839
+        }
+      }
+    },
+    "zero_shot_logits": {
+      "correct": 264,
+      "accuracy": 0.528,
+      "ci95": [
+        0.4841949689615891,
+        0.5713780524006803
+      ],
+      "invalid_outputs": 0,
+      "predicted_label_counts": {
+        "entailment": 402,
+        "contradiction": 98
+      },
+      "per_class": {
+        "entailment": {
+          "n": 178,
+          "correct": 177,
+          "accuracy": 0.9943820224719101
+        },
+        "neutral": {
+          "n": 167,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "contradiction": {
+          "n": 155,
+          "correct": 87,
+          "accuracy": 0.5612903225806452
+        }
+      }
+    },
+    "few_shot_logits": {
+      "correct": 371,
+      "accuracy": 0.742,
+      "ci95": [
+        0.7019052530371696,
+        0.7784044315938733
+      ],
+      "invalid_outputs": 0,
+      "predicted_label_counts": {
+        "entailment": 181,
+        "contradiction": 202,
+        "neutral": 117
+      },
+      "per_class": {
+        "entailment": {
+          "n": 178,
+          "correct": 154,
+          "accuracy": 0.8651685393258427
+        },
+        "neutral": {
+          "n": 167,
+          "correct": 82,
+          "accuracy": 0.49101796407185627
+        },
+        "contradiction": {
+          "n": 155,
+          "correct": 135,
+          "accuracy": 0.8709677419354839
+        }
+      }
+    }
+  },
+  "lstm_same_subset": {
+    "correct": 401,
+    "accuracy": 0.802,
+    "ci95": [
+      0.7648252982841597,
+      0.8345694321231747
+    ]
+  },
+  "majority_class_baseline": 0.356,
+  "gold_label_counts": {
+    "entailment": 178,
+    "neutral": 167,
+    "contradiction": 155
+  },
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cpu",
+  "seed": 0
+}
