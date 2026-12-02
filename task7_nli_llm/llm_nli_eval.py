@@ -270,7 +270,9 @@ def pick_device(requested):
     return "cpu"
 
 
-def make_predictor(model_name, device):
+def make_predictor(model_name, device, repetition_penalty=None):
+    """repetition_penalty=None keeps the model's own default generation settings (Qwen ships
+    with a penalty of about 1.1); pass 1.0 for plain greedy decoding."""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -300,8 +302,11 @@ def make_predictor(model_name, device):
         inputs = encode(build_messages(premise, hypothesis, cfg["few_shot"]))
         with torch.no_grad():
             if cfg["mode"] == "generate":
-                out = model.generate(**inputs, max_new_tokens=8, do_sample=False,
-                                     temperature=None, top_p=None, top_k=None)
+                gen_kwargs = dict(max_new_tokens=8, do_sample=False,
+                                  temperature=None, top_p=None, top_k=None)
+                if repetition_penalty is not None:
+                    gen_kwargs["repetition_penalty"] = repetition_penalty
+                out = model.generate(**inputs, **gen_kwargs)
                 raw = tok.decode(out[0][inputs["input_ids"].shape[1]:],
                                  skip_special_tokens=True).strip()
                 return raw, parse_label(raw)
@@ -328,6 +333,10 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--strategies", nargs="+", default=list(STRATEGIES),
                     choices=list(STRATEGIES))
+    ap.add_argument("--repetition-penalty", type=float, default=None,
+                    help="generate strategies only; default keeps the model's own setting "
+                         "(Qwen: about 1.1); use 1.0 for plain greedy decoding")
+    ap.add_argument("--tag", default="", help="suffix for the output file names, e.g. _rp1")
     args = ap.parse_args()
 
     pairs = load_pairs(args.feats)
@@ -346,24 +355,28 @@ def main():
     device = pick_device(args.device)
     print(f"Loading {args.model} on {device} ...", flush=True)
     t0 = time.time()
-    predict = make_predictor(args.model, device)
+    predict = make_predictor(args.model, device, args.repetition_penalty)
     print(f"Loaded in {time.time() - t0:.1f}s. Evaluating {len(idxs)} examples with "
-          f"{args.strategies}\n", flush=True)
+          f"{args.strategies} (repetition_penalty={args.repetition_penalty})\n", flush=True)
 
     here = Path(__file__).resolve().parent
+    jsonl_name = f"llm_nli_predictions{args.tag}.jsonl"
+    json_name = f"llm_nli_results{args.tag}.json"
+    md_name = f"llm_nli_results{args.tag}.md"
     records = evaluate(pairs, rows, idxs, args.strategies, predict,
-                       jsonl_path=here / "llm_nli_predictions.jsonl")
+                       jsonl_path=here / jsonl_name)
 
     lstm_correct = sum(1 for r in records if r["lstm_pred"] == r["gold"])
     summary = summarize(records, args.strategies, lstm_correct)
     summary["model"] = args.model
     summary["device"] = device
     summary["seed"] = args.seed
-    (here / "llm_nli_results.json").write_text(json.dumps(summary, indent=2))
-    write_markdown(summary, args.model, here / "llm_nli_results.md")
+    summary["repetition_penalty"] = args.repetition_penalty
+    (here / json_name).write_text(json.dumps(summary, indent=2))
+    write_markdown(summary, args.model, here / md_name)
 
-    print("\n" + (here / "llm_nli_results.md").read_text())
-    print("Saved llm_nli_predictions.jsonl, llm_nli_results.json, llm_nli_results.md")
+    print("\n" + (here / md_name).read_text())
+    print(f"Saved {jsonl_name}, {json_name}, {md_name}")
 
 
 if __name__ == "__main__":
