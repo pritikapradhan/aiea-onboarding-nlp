@@ -1,0 +1,163 @@
+{
+  "rows": 10000,
+  "gold_label_mismatches": 0,
+  "full_dev": [
+    {
+      "name": "Fine-tuned Qwen classifier",
+      "correct": 8926,
+      "n": 9842,
+      "accuracy": 0.9069294858768543,
+      "ci95": [
+        0.9010296980780834,
+        0.912511726354339
+      ]
+    },
+    {
+      "name": "Bowman/LSTM",
+      "correct": 7753,
+      "n": 9842,
+      "accuracy": 0.7877463930095508,
+      "ci95": [
+        0.77955633543694,
+        0.7957119077572222
+      ]
+    }
+  ],
+  "paired": {
+    "both_correct": 7479,
+    "only_finetuned": 1447,
+    "only_lstm": 274,
+    "both_wrong": 642,
+    "mcnemar_exact_p": 2.378042422533718e-192
+  },
+  "per_class": {
+    "entailment": {
+      "n": 3329,
+      "finetuned": 0.9194953439471313,
+      "lstm": 0.8194653048963653
+    },
+    "neutral": {
+      "n": 3235,
+      "finetuned": 0.8778979907264297,
+      "lstm": 0.7332302936630603
+    },
+    "contradiction": {
+      "n": 3278,
+      "finetuned": 0.9228187919463087,
+      "lstm": 0.8093349603416717
+    }
+  },
+  "confusions": {
+    "entailment->neutral": 230,
+    "neutral->entailment": 208,
+    "contradiction->neutral": 192,
+    "neutral->contradiction": 187,
+    "contradiction->entailment": 61,
+    "entailment->contradiction": 38
+  },
+  "subset": [
+    {
+      "name": "Fine-tuned Qwen classifier",
+      "correct": 452,
+      "n": 500,
+      "accuracy": 0.904,
+      "ci95": [
+        0.8750124461326017,
+        0.9268268620944284
+      ]
+    },
+    {
+      "name": "Bowman/LSTM",
+      "correct": 401,
+      "n": 500,
+      "accuracy": 0.802,
+      "ci95": [
+        0.7648252982841597,
+        0.8345694321231747
+      ]
+    },
+    {
+      "name": "Qwen prompted: zero_shot_generate",
+      "correct": 365,
+      "n": 500,
+      "accuracy": 0.73,
+      "ci95": [
+        0.6894405695613621,
+        0.7670521059144222
+      ]
+    },
+    {
+      "name": "Qwen prompted: few_shot_generate",
+      "correct": 370,
+      "n": 500,
+      "accuracy": 0.74,
+      "ci95": [
+        0.6998252722118725,
+        0.7765149108932938
+      ]
+    },
+    {
+      "name": "Qwen prompted: zero_shot_logits",
+      "correct": 264,
+      "n": 500,
+      "accuracy": 0.528,
+      "ci95": [
+        0.4841949689615891,
+        0.5713780524006803
+      ]
+    },
+    {
+      "name": "Qwen prompted: few_shot_logits",
+      "correct": 371,
+      "n": 500,
+      "accuracy": 0.742,
+      "ci95": [
+        0.7019052530371696,
+        0.7784044315938733
+      ]
+    }
+  ],
+  "training": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "mode": "full",
+    "lr": 2e-05,
+    "batch_size": 16,
+    "epochs": 1,
+    "train_examples": 549367,
+    "steps": 34335,
+    "train_minutes": 200.4,
+    "gpu": "Tesla V100-SXM2-16GB",
+    "mixed_precision": "torch.float16",
+    "peak_gpu_gb": 12.18
+  },
+  "learning_curve": [
+    [
+      5000,
+      0.8363
+    ],
+    [
+      10000,
+      0.8643
+    ],
+    [
+      15000,
+      0.8603
+    ],
+    [
+      20000,
+      0.8854
+    ],
+    [
+      25000,
+      0.8941
+    ],
+    [
+      30000,
+      0.9032
+    ],
+    [
+      34335,
+      0.9069
+    ]
+  ]
+}

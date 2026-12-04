@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pspradha-task8
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pspradha-task8
+  template:
+    metadata:
+      labels:
+        app: pspradha-task8
+    spec:
+      containers:
+      - name: main
+        image: pytorch/pytorch
+        command: ["sh", "-c", "sleep infinity"]
+        resources:
+          requests:
+            cpu: "4"
+            memory: 16Gi
+            nvidia.com/gpu: 1
+          limits:
+            cpu: "4"
+            memory: 16Gi
+            nvidia.com/gpu: 1
+        volumeMounts:
+        - mountPath: /data
+          name: task8-vol
+      volumes:
+      - name: task8-vol
+        persistentVolumeClaim:
+          claimName: pspradha-task2
