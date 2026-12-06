@@ -268,7 +268,7 @@ def main():
     print(f"Saved metrics.json and dev_predictions.csv in {out_dir}")
 
     if args.save_model:
-        model.save_pretrained(out_dir / "model")
+        model.half().save_pretrained(out_dir / "model")
         tok.save_pretrained(out_dir / "model")
         print(f"Saved model to {out_dir / 'model'}")
 
